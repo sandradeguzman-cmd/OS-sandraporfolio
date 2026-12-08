@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sandra O. De Guzman | Operating Systems Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf6ef;--bg2:#f3ece0;--surface:#fffdf9;--text:#3a3b33;--muted:#7b7769;--sage:#8fa584;--sage-d:#5f7b5a;--sage-l:#e3ebdb;--beige:#e9dcc6;--rose:#e8c9bc;--line:#e8dfcf;--shadow:0 10px 30px rgba(110,95,60,.10);--shadow-h:0 18px 40px rgba(95,123,90,.22);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1c17;--bg2:#21241d;--surface:#252820;--text:#efeadf;--muted:#a9a695;--sage:#a5bd98;--sage-d:#b6cfa8;--sage-l:#2f372b;--beige:#3a3a2f;--rose:#4a3b35;--line:#363a2f;--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-h:0 18px 40px rgba(0,0,0,.5);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1c17;--bg2:#21241d;--surface:#252820;--text:#efeadf;--muted:#a9a695;--sage:#a5bd98;--sage-d:#b6cfa8;--sage-l:#2f372b;--beige:#3a3a2f;--rose:#4a3b35;--line:#363a2f;--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-h:0 18px 40px rgba(0,0,0,.5);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);height:auto}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.75 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;line-height:1.2;margin:0;font-weight:600}
+a{color:var(--sage-d)}
+.i{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.18em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
+.logo{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:1.2rem;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo .dot{width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:6px 14px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:background .25s,color .25s}
+nav ul a:hover{background:var(--sage-l);color:var(--sage-d)}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--sage-l);color:var(--sage-d);padding:7px 16px;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.5rem,7vw,4.3rem);margin:20px 0 22px;letter-spacing:-.01em}
+.quotes{margin:0 0 26px;max-width:34em}
+.quotes .q{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.3rem;margin:0 0 16px}
+.quotes .v{border-left:3px solid var(--sage);padding:2px 0 2px 16px;color:var(--muted);font-size:.95rem;margin:0}
+.quotes cite{display:block;margin-top:6px;font-style:normal;font-weight:600;color:var(--sage-d);font-size:.88rem}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);padding:7px 16px;border-radius:999px;font-size:.85rem;font-weight:500;box-shadow:var(--shadow)}
+.chip .i{color:var(--sage-d)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:999px;background:var(--sage-d);color:#fff;text-decoration:none;font-weight:500;margin:0 10px 10px 0;box-shadow:0 8px 20px rgba(95,123,90,.3);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.btn.alt{background:transparent;color:var(--sage-d);border:1.5px solid var(--sage);box-shadow:none}
+.portrait{position:relative;max-width:360px;width:100%;margin:0 auto}
+.portrait::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border-radius:50%;background:linear-gradient(160deg,var(--beige),var(--sage-l));z-index:0}
+img.avatar{position:relative;z-index:1;display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:6px solid var(--surface);box-shadow:var(--shadow-h)}
+.badge{position:absolute;z-index:2;left:-6px;bottom:30px;background:var(--surface);border-radius:18px;padding:10px 16px;box-shadow:var(--shadow);font-size:.82rem;font-weight:500;display:flex;gap:8px;align-items:center;color:var(--sage-d)}
+section{padding:68px 0}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.head .ic{width:46px;height:46px;border-radius:16px;background:var(--sage-l);color:var(--sage-d);display:grid;place-items:center;font-size:1.3rem;flex:none}
+.title{font-size:clamp(1.8rem,4vw,2.5rem)}
+.alt-bg{background:var(--bg2);border-radius:44px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow)}
+.intro{padding:36px}
+.intro p{margin:0;font-size:1.08rem}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:32px}
+.about p{margin:0 0 16px}
+.about strong{color:var(--sage-d);font-weight:600}
+.facts{display:grid;gap:14px;align-content:start}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;transition:transform .25s}
+.fact:hover{transform:translateX(4px)}
+.fact .ic{width:38px;height:38px;border-radius:12px;background:var(--sage-l);color:var(--sage-d);display:grid;place-items:center;flex:none}
+.fact b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:500;line-height:1.5}
+.fact span.v{font-size:.95rem;line-height:1.5;display:block}
+.quote{margin-top:14px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.3rem;color:var(--sage-d);border-top:1px solid var(--line);padding-top:22px}
+.masonry{columns:3 290px;column-gap:24px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,360px));gap:24px}
+.pin{break-inside:avoid;margin:0 0 24px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.row .pin{margin:0}
+.pin:hover{transform:translateY(-6px);box-shadow:var(--shadow-h)}
+.thumb{display:block;position:relative;width:100%;aspect-ratio:4/5;border:0;padding:0;overflow:hidden;cursor:zoom-in;background:var(--beige)}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;transition:transform .6s}
+.pin:hover .thumb img{transform:scale(1.06)}
+.thumb.cert{aspect-ratio:4/3!important;background:var(--sage-l)}
+.thumb.cert img{object-fit:contain;object-position:center}
+.thumb.ph{cursor:default;display:grid;place-content:center;justify-items:center;gap:8px;background:linear-gradient(135deg,var(--sage),var(--rose));color:#fff}
+.thumb.ph .i{width:2.4rem;height:2.4rem}
+.thumb.ph span{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;font-weight:700}
+.zoom{position:absolute;right:12px;bottom:12px;display:inline-flex;gap:6px;align-items:center;background:rgba(40,44,35,.72);color:#fff;font-size:.72rem;font-weight:500;padding:5px 12px;border-radius:999px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.pin:hover .zoom,.thumb:focus-visible .zoom{opacity:1;transform:none}
+.body{padding:22px 24px 24px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--sage-d);text-transform:uppercase;letter-spacing:.1em;background:var(--sage-l);padding:4px 12px;border-radius:999px}
+.body h3{font-size:1.4rem;margin:12px 0 8px}
+.body p{margin:0 0 16px;color:var(--muted);font-size:.92rem;line-height:1.7}
+.view{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.88rem;text-decoration:none;color:var(--sage-d);transition:gap .25s}
+.view:hover{gap:12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.contact a.card{display:flex;gap:16px;align-items:center;padding:22px 24px;text-decoration:none;color:var(--text);transition:transform .3s,box-shadow .3s}
+.contact a.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-h)}
+.contact .ic{width:50px;height:50px;border-radius:16px;background:var(--sage-l);color:var(--sage-d);display:grid;place-items:center;font-size:1.3rem;flex:none}
+.contact b{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.contact span.v{word-break:break-word;font-weight:500}
+footer{margin-top:40px;border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:.88rem}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(25,28,22,.9);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-width:100%;max-height:100%;border-radius:14px;background:#fff}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero>*{animation:up .8s both}.hero>*:nth-child(2){animation-delay:.15s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:820px){.hero,.about{grid-template-columns:1fr}.hero{padding-top:40px;gap:36px}.portrait{max-width:280px;order:-1}.badge{left:-6px}section{padding:46px 0}.alt-bg{border-radius:30px}.intro{padding:26px}nav ul a{padding:5px 10px}}
+.pin .thumb:not(.cert){width:calc(100% - 28px);margin:14px 14px 0;aspect-ratio:16/11;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.pin .thumb:not(.cert) img{object-position:center 36%;border-radius:18px}
+.pin .thumb:not(.cert) .zoom{right:10px;bottom:10px}
+.aboutpic{margin:0 0 6px;border-radius:30px;overflow:hidden;border:6px solid var(--surface);box-shadow:var(--shadow-h);max-width:340px;justify-self:center;width:100%}
+.aboutpic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}
+.aboutpic:hover img{transform:scale(1.04)}
+.intro{display:grid;grid-template-columns:190px 1fr;gap:34px;align-items:center}
+.intropic{margin:0;border-radius:26px;overflow:hidden;border:5px solid var(--surface);box-shadow:var(--shadow-h);outline:1px solid var(--line);transform:rotate(-2deg);transition:transform .4s}
+.intropic:hover{transform:rotate(0)}
+.intropic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+@media (max-width:820px){.intro{grid-template-columns:1fr;gap:22px}.intropic{max-width:170px;margin:0 auto}}
+.story{margin:0 0 18px;display:grid;gap:12px}
+.story div{border-left:2px solid var(--sage-l);padding-left:12px;transition:border-color .25s}
+.pin:hover .story div{border-color:var(--sage)}
+.story dt{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-d);font-weight:600}
+.story dd{margin:2px 0 0;font-size:.88rem;line-height:1.65;color:var(--muted)}
+.cb-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--sage-d);color:var(--bg);font:500 .92rem Poppins,system-ui,sans-serif;padding:13px 20px;border-radius:999px;box-shadow:var(--shadow-h);transition:transform .25s}
+.cb-fab:hover{transform:translateY(-3px)}
+.cb{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:40;width:min(390px,calc(100vw - 36px));height:min(580px,calc(100dvh - 130px - env(safe-area-inset-top,0px)));display:none;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-h);overflow:hidden}
+.cb.on{display:flex;animation:up .35s both}
+.cb-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--sage-l);border-bottom:1px solid var(--line)}
+.cb-av{width:38px;height:38px;border-radius:50%;background:var(--sage-d);color:var(--bg);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.cb-head b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.02rem;line-height:1.2}
+.cb-head small{color:var(--muted);font-size:.72rem}
+.cb-x{margin-left:auto;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:6px;border-radius:50%;display:grid}
+.cb-x:hover{background:var(--surface)}
+.cb-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:.86rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.m.b{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:6px}
+.m.u{align-self:flex-end;background:var(--sage-d);color:var(--bg);border-bottom-right-radius:6px}
+.m a{color:inherit;font-weight:600;text-decoration:underline}
+.typ span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--sage);animation:bl 1s infinite}
+.typ span:nth-child(2){animation-delay:.15s}.typ span:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.cb-chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px;background:var(--bg)}
+.cb-chips button{border:1px solid var(--line);background:var(--surface);color:var(--sage-d);font:500 .76rem Poppins,system-ui,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;transition:background .2s}
+.cb-chips button:hover{background:var(--sage-l)}
+.cb-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.cb-form input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);font:400 .9rem Poppins,system-ui,sans-serif;padding:10px 16px;border-radius:999px;outline:none}
+.cb-form input:focus{border-color:var(--sage)}
+.cb-form button{border:0;background:var(--sage-d);color:var(--bg);width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
+.cb-fab{width:60px;height:60px;padding:0;justify-content:center;border-radius:50%;font-size:1.5rem;background:linear-gradient(135deg,var(--sage),var(--sage-d));box-shadow:0 10px 26px rgba(95,123,90,.45)}
+.cb-fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--sage);animation:ring 2.4s ease-out infinite;pointer-events:none}
+.cb-fab[aria-expanded="true"]::before{animation:none;opacity:0}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+.cb-fab .i{width:1em;height:1em}.cb-fab .ic-x{display:none}.cb-fab[aria-expanded="true"] .ic-chat{display:none}.cb-fab[aria-expanded="true"] .ic-x{display:block}
+.cb-fab::after{content:attr(data-tip);position:absolute;right:70px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);font:500 .78rem Poppins,system-ui,sans-serif;padding:6px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s}
+.cb-fab:hover::after{opacity:1}.cb-fab[aria-expanded="true"]::after{display:none}
+.cb{bottom:calc(92px + env(safe-area-inset-bottom,0px));height:min(580px,calc(100dvh - 150px - env(safe-area-inset-top,0px)))}
+.cb-fab{background:var(--av,none) center/cover,linear-gradient(135deg,var(--sage),var(--sage-d));border:3px solid var(--surface)}
+.fab-b{position:absolute;right:-6px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:var(--sage-d);color:var(--bg);display:grid;place-items:center;font-size:.78rem;border:2px solid var(--bg);box-shadow:var(--shadow)}
+.cb-av{background:var(--av,none) center/cover,var(--sage-d);border:2px solid var(--surface);width:42px;height:42px}
+.m.b{position:relative;margin-left:36px;max-width:80%}
+.m.b::before{content:"";position:absolute;left:-36px;top:0;width:28px;height:28px;border-radius:50%;background:var(--av,none) center/cover,var(--sage-l);border:2px solid var(--surface);box-shadow:var(--shadow)}
+.cb-callb{margin-left:auto;background:var(--sage-d);color:var(--bg)}.cb-callb:hover{background:var(--sage-d);opacity:.88}.cb-callb+.cb-x{margin-left:0}
+.call{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;background:linear-gradient(170deg,var(--sage-l),var(--bg))}
+.call.on{display:flex}
+.call-top{position:absolute;top:16px;left:22px;right:22px;display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;font-weight:500}
+.call-av{position:relative;width:128px;height:128px;border-radius:50%;background:var(--av,none) center/cover,var(--sage-d);border:5px solid var(--surface);box-shadow:var(--shadow-h)}
+.call-av::before,.call-av::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--sage);opacity:0}
+.call.speaking .call-av::before{animation:ring 1.6s ease-out infinite}.call.speaking .call-av::after{animation:ring 1.6s .5s ease-out infinite}
+.call.listening .call-av::before{animation:ring 2.4s ease-out infinite;border-color:var(--sage-d)}
+.call-name{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:600;margin-top:8px}
+.call-state{color:var(--sage-d);font-size:.85rem;font-weight:500}
+.call-cap{width:100%;min-height:44px;max-height:96px;overflow-y:auto;font-size:.84rem;line-height:1.55;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.call-ctl{display:flex;gap:18px;margin-top:6px}
+.ctl{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--sage-d);display:grid;place-items:center;cursor:pointer;font-size:1.3rem;box-shadow:var(--shadow);transition:transform .2s}
+.ctl:hover{transform:translateY(-2px)}
+.ctl .s-off{display:none}.ctl.off .s-on{display:none}.ctl.off .s-off{display:block}.ctl.off{background:var(--sage-l);color:var(--muted)}
+.ctl.end{background:#c96b5b;border-color:#c96b5b;color:#fff}.ctl.end .i{transform:rotate(135deg)}
+.call-form{display:flex;gap:8px;width:100%;margin-top:8px}
+.call-form input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--text);font:400 .88rem Poppins,system-ui,sans-serif;padding:10px 16px;border-radius:999px;outline:none}
+.call-form input:focus{border-color:var(--sage)}
+.call-form button{border:0;background:var(--sage-d);color:var(--bg);width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
+@media (max-width:520px){.cb{right:10px;left:10px;width:auto}.cb-fab{right:12px}}
+.cinfo{display:flex;gap:16px;align-items:center;padding:20px 22px;transition:transform .3s,box-shadow .3s}
+.cinfo:hover{transform:translateY(-4px);box-shadow:var(--shadow-h)}
+.cinfo .ic{width:48px;height:48px;border-radius:16px;background:var(--sage-l);color:var(--sage-d);display:grid;place-items:center;font-size:1.25rem;flex:none}
+.cinfo b{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.cinfo .v{font-weight:500;line-height:1.5}
+@media (min-width:821px){.cinfo.wide{grid-column:1/-1}}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-5h6v5M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 8 9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-fb" viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5v4h3v7h4v-7h3l1-4h-4V7.5c0-.3.2-.5.5-.5H15V3z"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 21 12z"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-micoff" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M4 4l16 16"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-voloff" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+</defs></svg>
+
+<header><nav>
+<a class="logo" href="#home"><span class="dot">SD</span>Sandra De Guzman</a>
+<ul><li><a href="#intro">Introduction</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#modules">Modules</a></li><li><a href="#labs">Labs</a></li><li><a href="#assignment">Assignment</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav></header>
+
+<main class="wrap">
+<div class="hero" id="home">
+<div>
+<span class="eyebrow"><svg class="i"><use href="#i-chip"/></svg>Operating Systems Portfolio</span>
+<h1>Sandra O. De Guzman</h1>
+<div class="quotes"><p class="q">“Be the reason someone believes in the goodness of people.”</p><p class="v">“For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future.”<cite>— Jeremiah 29:11</cite></p></div>
+<div class="meta"><span class="chip"><svg class="i"><use href="#i-cap"/></svg>BSCS 4-A</span><span class="chip"><svg class="i"><use href="#i-pin"/></svg>Bulan, Sorsogon</span><span class="chip"><svg class="i"><use href="#i-building"/></svg>Sorsogon State University</span></div>
+<a class="btn" href="#about"><svg class="i"><use href="#i-user"/></svg>About Me</a><a class="btn alt" href="#contact"><svg class="i"><use href="#i-mail"/></svg>Get in Touch</a>
+</div>
+<div class="portrait"><img class="avatar" src="images/portrait-of-sandra-de-guzman.jpg" alt="Portrait of Sandra De Guzman"></div>
+</div>
+
+<section id="intro">
+<div class="head"><span class="ic"><svg class="i"><use href="#i-spark"/></svg></span><h2 class="title">Introduction</h2></div>
+<div class="card intro"><figure class="intropic"><img src="images/sandra-de-guzman-in-her-university-unifo.jpg" alt="Sandra De Guzman in her university uniform" loading="lazy"></figure><p>This portfolio presents my best outputs from the Operating Systems course, including module assessments and laboratory activities. The course taught me how an operating system manages processes, memory, files, and hardware to keep a computer running smoothly. Through each output, I show the challenges I faced, my approach, and what I learned. This portfolio also serves as a reminder that Computer Science is a field worth exploring further, because understanding how systems work gives us the power to build and improve the technology of the future.</p></div>
+</section>
+
+<section id="course">
+<div class="head"><span class="ic"><svg class="i"><use href="#i-book"/></svg></span><h2 class="title">Course Information</h2></div>
+<div class="cgrid"><div class="card cinfo"><span class="ic"><svg class="i"><use href="#i-book"/></svg></span><div><b>Course</b><span class="v">Operating System</span></div></div><div class="card cinfo"><span class="ic"><svg class="i"><use href="#i-user"/></svg></span><div><b>Instructor</b><span class="v">David John S. Cayetano, MIT</span></div></div><div class="card cinfo"><span class="ic"><svg class="i"><use href="#i-cap"/></svg></span><div><b>Program</b><span class="v">BS Computer Science</span></div></div><div class="card cinfo"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Section</b><span class="v">BSCS 4-1</span></div></div><div class="card cinfo wide"><span class="ic"><svg class="i"><use href="#i-building"/></svg></span><div><b>School</b><span class="v">Sorsogon State University · Bulan Campus</span></div></div></div>
+</section>
+
+<section id="about" class="alt-bg"><div style="padding:0 clamp(18px,4vw,44px)">
+<div class="head"><span class="ic"><svg class="i"><use href="#i-user"/></svg></span><h2 class="title">About: Who I Am</h2></div>
+<div class="about">
+<div>
+<p>Hi! I’m <strong>Sandra De Guzman</strong>, 27 years old, from Bulan, Sorsogon. I started college a bit later than most due to personal matters, but I never gave up on my dream. I am the fourth in my family to go to college, and I am currently taking <strong>Bachelor of Science in Computer Science at Sorsogon State University – Bulan Campus.</strong></p>
+<p>My goal in life is simple: to be happy. For me, happiness means finishing my studies, having my dream job, and helping my family. My dream is to become a successful businesswoman, earning enough to support myself and to help the people I love.</p>
+<p>My experience in <strong>NSTP-CWTS</strong> also taught me the value of service and teamwork. Through community activities like clean-up drives and helping others, I learned to be disciplined, compassionate, and to care not only for myself but for my community. It reminded me that true success is not just about what I achieve, but also about how I help others.</p>
+<p>To me, Computer Science is not just about code. It’s about growing, learning what I’m capable of, and building the future I want. My time as a <strong>Supply Office Intern</strong> taught me to be responsible, adaptable, and to work well with others.</p>
+<p>I know I still have a lot to learn. I don’t have all the skills yet, but I have the willingness to learn and the courage to keep going.</p>
+<div class="quote">Just like the code I write, I’m still a work in progress, and I’m proud of every step.</div>
+</div>
+<div class="facts"><figure class="aboutpic"><img src="images/sandra-de-guzman.jpg" alt="Sandra De Guzman" loading="lazy"></figure>
+<div class="fact"><span class="ic"><svg class="i"><use href="#i-briefcase"/></svg></span><div><b>Experience</b><span class="v">Supply Office Intern · NSTP-CWTS Graduate</span></div></div>
+<div class="fact"><span class="ic"><svg class="i"><use href="#i-target"/></svg></span><div><b>Goal</b><span class="v">Finish studies, land a dream job, help my family</span></div></div>
+</div>
+</div></div>
+</section>
+
+<section id="experience">
+<div class="head"><span class="ic"><svg class="i"><use href="#i-briefcase"/></svg></span><h2 class="title">Experience &amp; Training</h2></div>
+<div class="cgrid"><article class="card pin cert-card"><button class="thumb cert" type="button" aria-label="Enlarge NSTP-CWTS Certificate of Completion"><img src="images/nstp-cwts-certificate-of-completion.jpg" alt="NSTP-CWTS Certificate of Completion" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View certificate</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg> Community Service</span><h3>NSTP-CWTS Graduate</h3><p>Satisfactorily completed the Civic Welfare Training Service (CWTS) component of the National Service Training Program for Academic Year 2023–2024, under the theme “Rising Strong: Embracing Resilience, Empowering Change, and Encouraging the Students to Continue their Volunteerism and Resilience as Forces for Social Good.” Graduated on June 10, 2024 at the Social Hall, Sorsogon State University – Bulan Campus.</p></div></article><article class="card pin cert-card"><button class="thumb cert" type="button" aria-label="Enlarge Supply Office Certificate of Completion"><img src="images/supply-office-certificate-of-completion.jpg" alt="Supply Office Certificate of Completion" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View certificate</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg> On-the-Job Training</span><h3>Supply Office Intern</h3><p>Completed 186 hours of on-the-job training at the Supply Office of Sorsogon State University – Bulan Campus, from June 15 to July 16. This experience taught me to be responsible, adaptable, and to work well with others.</p></div></article></div>
+</section>
+
+<section id="modules">
+<div class="head"><span class="ic"><svg class="i"><use href="#i-book"/></svg></span><h2 class="title">Module Assessments</h2></div>
+<div class="masonry"><article class="card pin"><button class="thumb" type="button" aria-label="Enlarge photo for Module #1"><img src="images/photo-of-my-module-1-output.jpg" alt="Photo of my Module #1 output" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View photo</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Module Assessment</span><h3>Module #1</h3><dl class="story"><div><dt>Challenge</dt><dd>Turning definitions into real understanding of the course foundations.</dd></div><div><dt>Approach</dt><dd>Reviewed the lessons and linked each idea to how a computer actually behaves.</dd></div><div><dt>Outcome</dt><dd>A solid base for everything that followed in the course.</dd></div><div><dt>Reflection</dt><dd>Connecting ideas to real behavior makes them stick.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/1JEfFCN3PDcavKovB1JDQHN0unIKhVjG-/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article><article class="card pin"><button class="thumb" type="button" aria-label="Enlarge photo for Module #2"><img src="images/photo-of-my-module-2-output.jpg" alt="Photo of my Module #2 output" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View photo</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Module Assessment</span><h3>Module #2</h3><dl class="story"><div><dt>Challenge</dt><dd>Going beyond memorizing to explain how operating system concepts work together.</dd></div><div><dt>Approach</dt><dd>Broke each topic into smaller parts and checked my answers against the lessons.</dd></div><div><dt>Outcome</dt><dd>Clearer, connected explanations of the core concepts.</dd></div><div><dt>Reflection</dt><dd>Patience and step-by-step thinking make hard topics manageable.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/1rzOR7XBg_hSKjxh_LqDvRBJsJ_UYgnSQ/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article><article class="card pin"><button class="thumb" type="button" aria-label="Enlarge photo for Module #3"><img src="images/photo-of-my-module-3-output.jpg" alt="Photo of my Module #3 output" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View photo</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Module Assessment</span><h3>Module #3</h3><dl class="story"><div><dt>Challenge</dt><dd>Keeping several connected ideas clear at once, including how to plan a stable, reliable, and secure server.</dd></div><div><dt>Approach</dt><dd>Organized my notes and worked through examples until the logic made sense.</dd></div><div><dt>Outcome</dt><dd>A clearer picture of how an operating system keeps a computer running smoothly.</dd></div><div><dt>Reflection</dt><dd>Good organization helps me think clearly.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/1veI6vMGfpGXrf0mFNvlW7-tXN8e09LPa/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article><article class="card pin"><button class="thumb" type="button" aria-label="Enlarge photo for Module #4"><img src="images/photo-of-my-module-4-output.jpg" alt="Photo of my Module #4 output" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View photo</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Module Assessment</span><h3>Module #4</h3><dl class="story"><div><dt>Challenge</dt><dd>Applying what I learned, such as explaining how TCP delivers data reliably, instead of only recalling it.</dd></div><div><dt>Approach</dt><dd>Tested myself with practice problems, wrote my answers by hand, and revisited the points I missed.</dd></div><div><dt>Outcome</dt><dd>I can explain the connection-oriented nature of TCP and its three-way handshake.</dd></div><div><dt>Reflection</dt><dd>Mistakes are a useful part of learning.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/1cG80gJBPeRyR_P7OWpJ5bVtg09_xzeOj/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article><article class="card pin"><button class="thumb" type="button" aria-label="Enlarge photo for Module #5"><img src="images/photo-of-my-module-5-output.jpg" alt="Photo of my Module #5 output" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View photo</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Module Assessment</span><h3>Module #5</h3><dl class="story"><div><dt>Challenge</dt><dd>Staying consistent as the topics became more technical, like how DNS works.</dd></div><div><dt>Approach</dt><dd>Managed my time, studied in smaller sessions, and asked questions when something was unclear.</dd></div><div><dt>Outcome</dt><dd>I can explain how DNS translates human-readable domain names into IP addresses.</dd></div><div><dt>Reflection</dt><dd>I can handle complex material when I take it step by step.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/1fI-qk9ueDBFQ10iZAnXXp2og0vNv8YiD/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article><article class="card pin"><button class="thumb" type="button" aria-label="Enlarge photo for Module #6"><img src="images/photo-of-my-module-6-output.jpg" alt="Photo of my Module #6 output" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View photo</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Module Assessment</span><h3>Module #6</h3><dl class="story"><div><dt>Challenge</dt><dd>Connecting earlier lessons with new ones to understand virtualization.</dd></div><div><dt>Approach</dt><dd>Reviewed past modules and spotted how each concept builds on the last.</dd></div><div><dt>Outcome</dt><dd>I can explain how virtualization lets one physical server run multiple virtual machines.</dd></div><div><dt>Reflection</dt><dd>Understanding how the parts fit together matters more than memorizing them.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/1g0bXyD2g7ReDOftOS_EiteRMQ4bWTAf-/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article><article class="card pin"><button class="thumb" type="button" aria-label="Enlarge photo for Module #7"><img src="images/photo-of-my-module-7-output.jpg" alt="Photo of my Module #7 output" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View photo</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg> Module Assessment</span><h3>Module #7</h3><dl class="story"><div><dt>Challenge</dt><dd>Bringing together everything I learned to plan a virtual machine setup for a small business, including performance overhead and managing many VMs.</dd></div><div><dt>Approach</dt><dd>Revisited my earlier outputs, then planned to avoid overcommitting RAM and CPU, name VMs consistently, use Guest Additions and shared folders, and back up by exporting VM appliances.</dd></div><div><dt>Outcome</dt><dd>A cost-effective, flexible, and easy-to-manage virtualization plan.</dd></div><div><dt>Reflection</dt><dd>Every step, even a difficult one, moves me closer to my goal.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/11wEjlNQk3ck1i9BUWlz-Ft76wlk6AzBN/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article></div>
+</section>
+
+<section id="labs">
+<div class="head"><span class="ic"><svg class="i"><use href="#i-flask"/></svg></span><h2 class="title">Laboratory Activities</h2></div>
+<div class="row"><article class="card pin"><button class="thumb" type="button" aria-label="Enlarge photo for Lab Activity #1"><img src="images/photo-of-my-lab-activity-1-output.jpg" alt="Photo of my Lab Activity #1 output" loading="lazy"><span class="zoom"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg> View photo</span></button><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg> Laboratory Activity</span><h3>Lab Activity #1</h3><dl class="story"><div><dt>Challenge</dt><dd>Moving from theory to hands-on work with the UEFI BIOS utility.</dd></div><div><dt>Approach</dt><dd>Followed the instructions step by step, explored the system information, password, and boot settings, and fixed errors as they came up.</dd></div><div><dt>Outcome</dt><dd>A deeper understanding of how firmware settings control the way a computer starts.</dd></div><div><dt>Reflection</dt><dd>Practice is the best way to learn.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/1lSvzAYU7GPJgAMfPvWCF035l4q5eOIRv/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article></div>
+</section>
+
+<section id="assignment">
+<div class="head"><span class="ic"><svg class="i"><use href="#i-file"/></svg></span><h2 class="title">Assignment</h2></div>
+<div class="row"><article class="card pin"><div class="body"><span class="tag"><svg class="i" aria-hidden="true"><use href="#i-file"/></svg> Assignment</span><h3>Assignment #1</h3><dl class="story"><div><dt>Challenge</dt><dd>Applying operating system concepts on my own instead of only following the lessons.</dd></div><div><dt>Approach</dt><dd>Planned my answers carefully and double-checked them against my notes.</dd></div><div><dt>Outcome</dt><dd>Complete, well-checked answers explained in my own words.</dd></div><div><dt>Reflection</dt><dd>It taught me to work independently.</dd></div></dl><a class="view" href="https://drive.google.com/file/d/1HdxC3nJJX578yPOO_5ner7Y9KPgXLOLq/view?usp=drivesdk" target="_blank" rel="noopener">View output <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article></div>
+</section>
+
+<section id="contact" class="contact">
+<div class="head"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><h2 class="title">Contact</h2></div>
+<div class="cgrid">
+<a class="card" href="mailto:sandradeguzman525@gmail.com"><span class="ic"><svg class="i"><use href="#i-mail"/></svg></span><div><b>E-mail</b><span class="v">sandradeguzman525@gmail.com</span></div></a>
+<a class="card" href="tel:+639166950697"><span class="ic"><svg class="i"><use href="#i-phone"/></svg></span><div><b>Mobile Number</b><span class="v">09166950697</span></div></a>
+<a class="card" href="https://www.facebook.com/share/1Fu2E5rhWm/" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#i-fb"/></svg></span><div><b>Social Media</b><span class="v">Facebook Profile</span></div></a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 Sandra O. De Guzman · BSCS 4-A · Bulan, Sorsogon</div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Photo preview"><img alt=""></div>
+<script>
+(function(){var lb=document.getElementById('lb'),im=lb.querySelector('img');
+document.addEventListener('click',function(e){var b=e.target.closest('button.thumb');if(b){im.src=b.querySelector('img').src;lb.classList.add('on');return}
+if(lb.classList.contains('on'))lb.classList.remove('on')});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});})();
+</script>
+<button class="cb-fab" id="cbFab" type="button" aria-label="Open chat assistant" aria-expanded="false" data-tip="Chat with me"><span class="fab-b"><svg class="i ic-chat"><use href="#i-chat"/></svg><svg class="i ic-x"><use href="#i-x"/></svg></span></button>
+<section class="cb" id="cb" aria-label="Portfolio assistant">
+<div class="call" id="call" aria-label="Voice call">
+<div class="call-top"><span>Voice call</span><span id="callTime">0:00</span></div>
+<div class="call-av"></div><b class="call-name">Sandra’s Assistant</b>
+<div class="call-state" id="callState">Connecting…</div>
+<div class="call-cap" id="callCap" aria-live="polite"></div>
+<div class="call-ctl">
+<button class="ctl" id="callMic" type="button" aria-label="Mute microphone"><svg class="i s-on"><use href="#i-mic"/></svg><svg class="i s-off"><use href="#i-micoff"/></svg></button>
+<button class="ctl end" id="callEnd" type="button" aria-label="End call"><svg class="i"><use href="#i-phone"/></svg></button>
+<button class="ctl" id="callSpk" type="button" aria-label="Mute speaker"><svg class="i s-on"><use href="#i-vol"/></svg><svg class="i s-off"><use href="#i-voloff"/></svg></button>
+</div>
+<form class="call-form" id="callForm" autocomplete="off"><input id="callIn" type="text" placeholder="Or type here to talk…" aria-label="Type to talk" maxlength="300"><button type="submit" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></form>
+</div>
+<div class="cb-head"><span class="cb-av"></span><div><b>Sandra’s Assistant</b><small>Ask me anything about this portfolio</small></div><button class="cb-x cb-callb" id="cbCall" type="button" aria-label="Start voice call" title="Voice call"><svg class="i"><use href="#i-phone"/></svg></button><button class="cb-x" id="cbX" type="button" aria-label="Close chat"><svg class="i"><use href="#i-x"/></svg></button></div>
+<div class="cb-msgs" id="cbMsgs" aria-live="polite"></div>
+<div class="cb-chips" id="cbChips"><button type="button">Who is Sandra?</button><button type="button">Education</button><button type="button">Skills</button><button type="button">Experience</button><button type="button">Modules</button><button type="button">Contact</button></div>
+<form class="cb-form" id="cbForm" autocomplete="off"><input id="cbInput" type="text" placeholder="Type a message…" aria-label="Type your message" maxlength="300"><button type="submit" aria-label="Send"><svg class="i"><use href="#i-send"/></svg></button></form>
+</section>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var fab=$('cbFab'),box=$('cb'),msgs=$('cbMsgs'),form=$('cbForm'),inp=$('cbInput'),chips=$('cbChips');
+var FB='https://www.facebook.com/share/1Fu2E5rhWm/';
+var A={
+personal:"Here are Sandra’s personal details:\n• Full name: Sandra De Guzman\n• Age: 27 years old\n• Date of birth: May 25, 1999\n• Place of birth: Pawa, Bulan, Sorsogon\n• Civil status: Single\n• Nationality: Filipino\n• Address: Bulan, Sorsogon, Bicol Region, Philippines",
+edu:"Sandra’s educational background:\n• College: Bachelor of Science in Computer Science (2023 – Present) at Sorsogon State University – Bulan Campus. She is currently pursuing her degree (BSCS 4-A).\n• Senior High School: Bulan National High School (2017 – 2019)\n• Junior High School: Bulan National High School (2012 – 2017)\n• Elementary: Bulan South Central School (2008 – 2012)",
+intern:"Sandra was a Supply Office Intern at Sorsogon State University – Bulan Campus. She completed 186 hours of on-the-job training (June 15 to July 16) and learned to be responsible, adaptable, and to work well with different kinds of people.",
+cwts:"Sandra took part in NSTP-CWTS (Civic Welfare Training Service), joining community activities like clean-up drives. She learned discipline, teamwork, and compassion for the community, and graduated on June 10, 2024 (Academic Year 2023–2024).",
+skills:"Sandra’s skills:\n• Basic computer skills\n• MS Word, Excel, and programming (Python, C++, HTML)\n• Willing to learn and adaptable\n• Responsible and patient\n• Teamwork and communication",
+goal:"Sandra’s career goal is to become a successful businesswoman, finish her studies, and help her family. Her life goal is simple: to be happy, which for her means finishing her studies, having her dream job, and helping the people she loves.",
+refs:"Sandra’s character references:\n1. Sir Armando Jr O. De Guzman, Private Teacher. Contact: 0938 842 3308\n2. Sir David John Cayetano, Instructor. Contact: cayetanodavidjohn@sorsu.edu",
+contact:"You can reach Sandra here:\n• E-mail: sandradeguzman525@gmail.com\n• Mobile: 09166950697\n• Facebook: "+FB,
+about:"Sandra O. De Guzman is a 27-year-old BS Computer Science student (BSCS 4-A) at Sorsogon State University – Bulan Campus, from Bulan, Sorsogon. She started college a bit later than most due to personal matters but never gave up on her dream, and she is the fourth in her family to go to college. She sees Computer Science as a way to grow, learn what she’s capable of, and build the future she wants. She’s a work in progress, and proud of every step.",
+portfolio:"This portfolio presents Sandra’s best outputs from her Operating Systems course, including module assessments and laboratory activities. The course taught her how an operating system manages processes, memory, files, and hardware to keep a computer running smoothly. Each output shows the challenge she faced, her approach, the outcome, and her reflection.",
+outputs:"Sandra’s outputs are 7 module assessments (#1–#7), 1 laboratory activity (Lab Activity #1), and 1 assignment (Assignment #1). Topics include TCP, DNS, virtualization, a VirtualBox plan for a small business, and a BIOS/UEFI lab. Ask about any one of them, for example “Tell me about Module 5.”",
+quotes:"Sandra’s favorite words:\n“Be the reason someone believes in the goodness of people.”\n\n“For I know the plans I have for you,” declares the Lord, “plans to prosper you and not to harm you, plans to give you hope and a future.” (Jeremiah 29:11)",
+certs:"Sandra has two certificates of completion: NSTP-CWTS (June 10, 2024) and Supply Office on-the-job training (186 hours). You can view them in the Experience & Training section.",
+why:"To Sandra, Computer Science is not just about code. It’s about growing, learning what she’s capable of, and building the future she wants.",
+help:"I can answer questions about Sandra’s bio data and resume (personal details, education, experience, skills, goals, references), her contact details, and every output in this portfolio: Modules #1–7, Lab Activity #1, and Assignment #1. Just type a question or tap a button below."
+};
+A.course="Sandra’s course information:\n• Course: Operating System\n• Instructor: David John S. Cayetano, MIT\n• Program: BS Computer Science\n• Section: BSCS 4-1\n• School: Sorsogon State University · Bulan Campus";
+A.all=[A.personal,A.edu,"Experience:\n"+A.intern+"\n\n"+A.cwts,A.skills,A.goal,A.refs].join("\n\n");
+function cards(){var o=[];document.querySelectorAll('.pin').forEach(function(a){var h=a.querySelector('h3');if(!h||!a.querySelector('.story'))return;var d={};a.querySelectorAll('.story div').forEach(function(x){d[x.querySelector('dt').textContent]=x.querySelector('dd').textContent});var l=a.querySelector('.view');o.push({t:h.textContent.trim(),d:d,u:l?l.href:''})});return o}
+function card(title){var c=cards().filter(function(x){return x.t===title})[0];if(!c)return null;return c.t+"\n• Challenge: "+c.d.Challenge+"\n• Approach: "+c.d.Approach+"\n• Outcome: "+c.d.Outcome+"\n• Reflection: "+c.d.Reflection+"\nView the output: "+c.u}
+function greet(g){var tail=" I’m Sandra’s portfolio assistant. You can ask me about her background, education, skills, experience, or any of her Operating Systems outputs. How can I help?";
+if(/^good morning/.test(g))return"Good morning! ☀️"+tail;if(/^good afternoon/.test(g))return"Good afternoon! 🌤️"+tail;if(/^good (evening|night)/.test(g))return"Good evening! 🌙"+tail;
+var m=g.match(/^magandang (umaga|hapon|gabi|araw)/);if(m)return"Magandang "+m[1]+" po! 😊"+tail;
+if(/^(kumusta|kamusta|musta)/.test(g))return"Kumusta! 😊 I’m doing well, salamat!"+tail;
+if(/^(what'?s up|whats up|sup|wassup)/.test(g))return"Hey! All good here 😄"+tail;
+var r=["Hi there! 👋","Hello! 😊","Hey! 🌿 Nice to meet you."];return r[Math.floor(Math.random()*r.length)]+tail}
+function local(raw){
+var q=raw.toLowerCase().replace(/[’‘]/g,"'").trim(),pre='';
+var g=q.match(/^(hi+|hello+|hey+|heya|hiya|yo+|sup|howdy|hola|greetings|good (?:morning|afternoon|evening|day|night)|magandang (?:umaga|hapon|gabi|araw)|kumusta|kamusta|musta|what'?s up|whats up|wassup)\b/);
+if(g){var rest=q.slice(g[0].length).replace(/\b(there|po|sandra|everyone|all|again|team|miss|maam|ma'am|sir|assistant|bot|ai)\b/g,'').replace(/[^a-z0-9' ]+/g,' ').trim();
+if(!rest||/^(how are (you|u)|how'?s it going|kumusta( ka)?|how do you do)$/.test(rest))return greet(g[0]);q=rest}
+function h(r){return r.test(q)}
+if(h(/how are (you|u)|how'?s it going|how do you do|kumusta ka|okay ka ba/))return"I’m doing great, thank you for asking! 😊 How can I help you learn about Sandra today?";
+if(h(/\b(thanks?|thank you|thx|salamat|ty|tysm)\b/))return"You’re very welcome! 😊 Is there anything else you’d like to know about Sandra?";
+if(h(/\b(bye|goodbye|see you|see ya|paalam|ingat|take care)\b/))return"Goodbye, and thank you for visiting Sandra’s portfolio! 🌿 Take care!";
+if(h(/^(ok+|okay|oks|sige|cool|nice|great|wow|awesome|got it|noted|i see)\b/))return"Glad to help! 😊 Feel free to ask anything else about Sandra or her outputs.";
+if(h(/who are you|what are you|your name|are you (a |an )?(bot|ai|real|human|robot)|who (made|created|built) you/))return"I’m the AI assistant on Sandra De Guzman’s portfolio. I can tell you about her background, resume, skills, and all of her Operating Systems outputs. 🌿";
+if(h(/\bhelp\b|what can (you|i)|what (should|can) i ask|\bmenu\b/))return A.help;
+var n=q.match(/\b(?:module|mod|modyul)\s*(?:#|no\.?|number)?\s*(\d)\b/);
+if(n)return card("Module #"+n[1])||"Sandra’s portfolio has Modules #1 to #7. Which one would you like to know about?";
+if(h(/\blab/))return card("Lab Activity #1");
+if(h(/\bassignment|\bassign\b/))return card("Assignment #1");
+if(h(/\bmodules?\b|assessment|outputs?\b|\bprojects?\b|\bworks?\b.*\b(portfolio|best)/))return A.outputs;
+if(h(/\brefer|character|recommend/))return A.refs;
+if(h(/\bbio ?data\b|\bresume\b|\bcv\b|\bprofile\b/))return"Here is Sandra’s bio data:\n\n"+A.all;
+if(h(/\bnstp\b|\bcwts\b|community|clean-?up|volunteer/))return A.cwts;
+if(h(/\bsupply\b|\bintern\b|\bojt\b|on-the-job/))return A.intern;
+if(h(/certificat/))return A.certs;
+if(h(/\bexperience\b|\bwork(ed|ing)? (experience|history)\b|\bjob\b|\btraining\b/))return"Sandra’s experience:\n\n"+A.intern+"\n\n"+A.cwts;
+if(h(/where.*(born)|place of birth|birthplace/))return"Sandra was born in Pawa, Bulan, Sorsogon.";
+if(h(/birth ?day|date of birth|\bdob\b|\bbirth\b|\bborn\b|\bbday\b/))return"Sandra was born on May 25, 1999 in Pawa, Bulan, Sorsogon.";
+if(h(/\bage\b|how old|\bold\b/))return"Sandra is 27 years old (born May 25, 1999).";
+if(h(/civil|single|married|relationship/))return"Sandra’s civil status is single.";
+if(h(/nationality|citizen|filipino|pinay/))return"Sandra is Filipino.";
+if(h(/\baddress\b|\blive\b|\blocation\b|\bresid|where.*(from|stay)|\bhome\b/))return"Sandra lives in Bulan, Sorsogon, Bicol Region, Philippines.";
+if(h(/\bcontact\b|e-?mail|\bphone\b|mobile|\bnumber\b|\bcall\b|reach|facebook|social|\bmessage\b/))return A.contact;
+if(h(/\bskills?\b|good at|\bpython\b|c\+\+|\bhtml\b|\bexcel\b|ms word|programming|strengths?|\bcan she\b/))return A.skills;
+if(h(/\bgoals?\b|\bdream\b|career|ambition|future|businesswoman|aspir|\bplans?\b/))return A.goal;
+if(h(/quote|verse|bible|jeremiah|motto|inspir|favorite|faith/))return A.quotes;
+if(h(/why .*(computer science|bscs|\bcs\b)/))return A.why;
+if(h(/\bportfolio\b|operating system|\bpurpose\b|introduction|\bintro\b|what .*learn/))return A.portfolio;
+if(h(/\binstructor\b|\bprofessor\b|\bteacher\b|\bsubject\b|\bsection\b|\bclass\b|who teach|course (info|details)|adviser|\bprogram\b/))return A.course;
+if(h(/\beduc|\bschools?\b|\bcollege\b|\bcourse\b|\bstud(y|ies|ying|ent)\b|\bdegree\b|elementary|high school|junior|senior|universit|campus|bscs|graduat/))return A.edu;
+if(h(/\bname\b|who is sandra|who'?s sandra|about (sandra|her|you)|tell me about|introduce|describe|who i am/))return A.about;
+return"I’m not sure about that one, but I’d love to help! You can ask me about Sandra’s background, education, skills, experience, goals, references, contact details, or any of her outputs (modules, lab, and assignment).";}
+var S,busy=false,hist=[];var av=document.querySelector('img.avatar');if(av)document.documentElement.style.setProperty('--av','url("'+av.src+'")');
+function kb(){var ids=['intro','course','about','experience','modules','labs','assignment','contact'],p=ids.map(function(i){var e=$(i);return e?e.innerText:''}).join("\n\n");
+var l=cards().map(function(c){return c.t+": "+c.u}).join("\n");
+return "BIO DATA / RESUME:\n"+A.all+"\n\nFAVORITE WORDS:\n"+A.quotes+"\n\nPORTFOLIO PAGE CONTENT:\n"+p+"\n\nLINKS TO OUTPUTS:\n"+l}
+var INSTR="You are the friendly assistant chat box on Sandra De Guzman’s Operating Systems portfolio website. Answer visitors’ questions using ONLY the information below, accurately and warmly, in 1 to 5 short sentences (short lines for lists). Respond naturally to greetings and small talk (hi, hello, good morning, kumusta, thanks, bye) and reply in the language the visitor uses. Refer to Sandra in the third person. If the answer is not in the information, say you do not have that detail and suggest contacting Sandra. Never invent facts. Plain text only, no markdown symbols.";
+async function ask(text){
+if(S===undefined){S=(typeof claude!=='undefined'&&claude.use)?await claude.use('sample'):null;if(!S)S=false}
+if(!S)return null;
+var conv=hist.slice(-6).map(function(x){return(x.r==='u'?'Visitor: ':'Assistant: ')+x.t}).join("\n");
+var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},25000);
+try{var r=await S(INSTR+"\n\nINFORMATION:\n"+kb()+"\n\nCONVERSATION SO FAR:\n"+conv+"\nVisitor: "+text+"\nAssistant:",{cache:false,signal:ac.signal});return r&&r.text?r.text.trim():null}
+catch(e){if(e&&e.code==='not_granted')S=false;return null}finally{clearTimeout(tm)}}
+function add(role,text){var d=document.createElement('div');d.className='m '+role;
+text.split(/(https?:\/\/[^\s)]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+)/).forEach(function(p,i){if(i%2){var a=document.createElement('a');a.textContent=p;if(p.indexOf('http')===0){a.href=p;a.target='_blank';a.rel='noopener'}else a.href='mailto:'+p;d.appendChild(a)}else d.appendChild(document.createTextNode(p))});
+msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
+async function send(text){if(busy||!text)return;busy=true;add('u',text);hist.push({r:'u',t:text});
+var ty=document.createElement('div');ty.className='m b typ';ty.innerHTML='<span></span><span></span><span></span>';msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+var ans=null;try{ans=await ask(text)}catch(e){ans=null}
+if(!ans){await new Promise(function(r){setTimeout(r,450)});ans=local(text)}
+ty.remove();add('b',ans);hist.push({r:'b',t:ans});busy=false}
+var opened=false;
+function toggle(on){box.classList.toggle('on',on);fab.setAttribute('aria-expanded',on?'true':'false');fab.setAttribute('aria-label',on?'Close chat':'Open chat assistant');
+if(on&&!opened){opened=true;add('b',"Hi! 👋 I’m Sandra’s portfolio assistant. Ask me about her bio data, education, skills, experience, or any of her Operating Systems outputs.")}
+if(on)setTimeout(function(){inp.focus()},50)}
+fab.addEventListener('click',function(){toggle(!box.classList.contains('on'))});
+$('cbX').addEventListener('click',function(){toggle(false)});
+form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();inp.value='';send(v)});
+chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b)send(b.textContent)});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,syn=window.speechSynthesis;
+var call=$('call'),cState=$('callState'),cCap=$('callCap'),cTime=$('callTime'),cIn=$('callIn'),bMic=$('callMic'),bSpk=$('callSpk');
+var vOn=false,micOn=true,spkOn=true,rec=null,tmr=null,t0=0,voice=null,thinking=false,denied=false,seq=0;
+function pick(){var v=syn?syn.getVoices():[];var en=v.filter(function(x){return /^en/i.test(x.lang)});voice=en.filter(function(x){return /samantha|aria|jenny|zira|female|google us english|google uk english female|karen|moira|tessa|serena|susan|hazel|libby|sonia/i.test(x.name)})[0]||en[0]||null}
+if(syn){pick();syn.onvoiceschanged=pick}
+function state(s,txt){call.className='call on '+s;cState.textContent=txt}
+function clean(t){t=t.replace(/https?:\/\/\S+/g,'the link in the chat').replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,'the e-mail shown in the chat').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').replace(/•/g,'. ').replace(/:\s*\n/g,': ').replace(/\n+/g,'. ').replace(/\.\s*\./g,'.').replace(/\s+/g,' ').trim();
+if(t.length>650){var c=t.slice(0,650),i=Math.max(c.lastIndexOf('. '),c.lastIndexOf('! '),c.lastIndexOf('? '));t=(i>200?c.slice(0,i+1):c)+' The full details are in the chat.'}return t}
+function speak(text,done){var id=++seq;cCap.textContent='Sandra’s Assistant: '+text;
+if(!syn||!spkOn){setTimeout(function(){if(id===seq&&vOn)done()},Math.min(4000,800+text.length*25));return}
+syn.cancel();var parts=clean(text).match(/[^.!?]+[.!?]*/g)||[clean(text)],i=0;
+(function next(){if(id!==seq||!vOn)return;if(i>=parts.length||!spkOn){done();return}var u=new SpeechSynthesisUtterance(parts[i++].trim());if(voice){u.voice=voice;u.lang=voice.lang}else u.lang='en-US';u.rate=1;u.pitch=1.08;u.onend=next;u.onerror=next;syn.speak(u)})()}
+function listen(){if(!vOn||thinking)return;
+if(!SR||denied||!micOn){state('idle',!SR?'Voice input isn’t supported in this browser. Type below to talk.':denied?'Microphone blocked. Type below to talk.':'Mic is off');return}
+state('listening','Listening…');
+try{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;
+rec.onresult=function(e){var f='',im='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal)f+=r[0].transcript;else im+=r[0].transcript}
+if(im)cCap.textContent='You: '+im;if(f.trim()){cCap.textContent='You: '+f.trim();handle(f.trim())}};
+rec.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'){denied=true;listen()}};
+rec.onend=function(){rec=null;if(vOn&&!thinking&&micOn&&!denied&&call.classList.contains('listening'))setTimeout(listen,250)};
+rec.start()}catch(e){setTimeout(function(){if(vOn)listen()},700)}}
+async function handle(text){thinking=true;state('thinking','Thinking…');add('u',text);hist.push({r:'u',t:text});
+var a=null;try{a=await ask(text+' [Voice call: reply in 1 to 3 short spoken sentences, no lists.]')}catch(e){a=null}
+if(!a)a=local(text);if(!vOn)return;add('b',a);hist.push({r:'b',t:a});thinking=false;state('speaking','Speaking…');speak(a,listen)}
+function tick(){var s=Math.round((Date.now()-t0)/1000);cTime.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function startCall(){if(vOn)return;vOn=true;denied=false;thinking=false;t0=Date.now();tick();tmr=setInterval(tick,1000);
+if(!box.classList.contains('on'))toggle(true);cCap.textContent='';state('speaking','Calling…');
+setTimeout(function(){if(!vOn)return;var g="Hi! Hello! And kumusta! Welcome to Sandra’s portfolio. I’m her voice assistant. You can ask me about her background, education, skills, experience, or any of her Operating Systems outputs. I’m listening, so go ahead and talk to me!";
+add('b','📞 '+g);hist.push({r:'b',t:g});state('speaking','Speaking…');speak(g,listen)},700)}
+function endCall(){if(!vOn)return;vOn=false;seq++;clearInterval(tmr);if(syn)syn.cancel();if(rec){try{rec.abort()}catch(e){}rec=null}call.className='call';
+var s=Math.round((Date.now()-t0)/1000);add('b','Call ended ('+Math.floor(s/60)+':'+('0'+s%60).slice(-2)+'). Thanks for talking with me! 💬')}
+$('cbCall').addEventListener('click',startCall);
+$('callEnd').addEventListener('click',endCall);
+$('cbX').addEventListener('click',endCall);
+fab.addEventListener('click',function(){if(!box.classList.contains('on'))endCall()});
+bMic.addEventListener('click',function(){micOn=!micOn;bMic.classList.toggle('off',!micOn);
+if(!micOn){if(rec){try{rec.abort()}catch(e){}rec=null}if(!thinking&&call.classList.contains('listening'))state('idle','Mic is off')}else if(call.classList.contains('idle'))listen()});
+bSpk.addEventListener('click',function(){spkOn=!spkOn;bSpk.classList.toggle('off',!spkOn);if(!spkOn&&syn)syn.cancel()});
+$('callForm').addEventListener('submit',function(e){e.preventDefault();var v=cIn.value.trim();cIn.value='';if(!v||thinking||!vOn)return;seq++;if(syn)syn.cancel();if(rec){try{rec.abort()}catch(x){}rec=null}cCap.textContent='You: '+v;handle(v)});
+
+})();
+</script>
+</body>
+</html>
